@@ -25,6 +25,10 @@ app.use(function (request, response, next) {
     console.log("   body: " + JSON.stringify(request.body));
   }
 
+  response.on("finish", function () {
+    console.log("   status: " + response.statusCode);
+  });
+
   next();
 });
 
