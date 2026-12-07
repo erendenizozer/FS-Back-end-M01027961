@@ -53,6 +53,21 @@ app.get("/lessons", async function (request, response) {
   }
 });
 
+app.get("/lessons/:id", async function (request, response) {
+  try {
+    var lesson = await db.collection("lesson").findOne({ _id: new ObjectId(request.params.id) });
+
+    if (lesson === null) {
+      response.status(404).json({ error: "Lesson not found" });
+    } else {
+      response.json(lesson);
+    }
+  } catch (error) {
+    console.log("   error: " + error.message);
+    response.status(400).json({ error: "Could not get the lesson (is the id correct?)" });
+  }
+});
+
 app.put("/lessons/:id", async function (request, response) {
   try {
     var query = { _id: new ObjectId(request.params.id) };
